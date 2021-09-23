@@ -36,7 +36,7 @@
       git fetch upstream pull/123/head:local-branch
       ```
 
-    * 以下のように.gitconfigへエイリアスを登録すれば、プルリクエスト番号とブランチ名だけを指定すれば自動でチェックアウトと切り替えが可能
+    * 以下のように.gitconfigへエイリアスを登録し、プルリクエスト番号とブランチ名だけを指定すれば、自動でチェックアウトと切り替えが可能
 
       ```bash
       pr = "!f(){ git fetch upstream pull/$1/head:$2 && git switch $2; };f"
