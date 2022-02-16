@@ -24,8 +24,6 @@
 * [wsltty + WSL(Windows Subsytem on Linux) での対処例](#wsltty--wslwindows-subsytem-on-linux-%E3%81%A7%E3%81%AE%E5%AF%BE%E5%87%A6%E4%BE%8B)
 * [macos + ターミナル.app での対処例](#macos--%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%ABapp-%E3%81%A7%E3%81%AE%E5%AF%BE%E5%87%A6%E4%BE%8B)
 
-WSL(Windows Subsystem on Linux) を端末エミュレータ wsltty を使用して実行している時の対処例を以下に示しておく。
-
 ### wsltty + WSL(Windows Subsytem on Linux) での対処例
 
 まず wsltty に Ambiguous Width Character を全角として扱うように設定するには、wsltty のコンフィグファイルを直接編集する必要がある。
