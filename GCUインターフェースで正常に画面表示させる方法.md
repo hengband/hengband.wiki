@@ -19,7 +19,12 @@
 * 端末エミュレータの設定で Ambiguous Width Character を全角として扱うように設定する。
 * wcwidth()を Ambiguous Width Character に対して実行した時に文字幅2(全角)が返るようにする。これにより curses がただしく文字幅を判断できるようになり、更新が必要な行・列を正しく計算できるようになる。
 
-とはいえ、この2つの対処を行う方法は端末エミュレータや環境によって変わってくるので一筋縄ではいかない。ここでは参考までに、WSL(Windows Subsystem on Linux) を端末エミュレータ wsltty を使用して実行している時の対処例を以下に示しておく。
+とはいえ、この2つの対処を行う方法は端末エミュレータや環境によって変わってくるので一筋縄ではいかない。ここでは参考までに、いくつかの環境における対処例を示しておく。
+
+* [wsltty + WSL(Windows Subsytem on Linux) での対処例](#wslttyWSLWindows-Subsytem-on-Linuxでの対処例)
+* [macos + ターミナル.app での対処例](#macosターミナル.appでの対処例)
+
+WSL(Windows Subsystem on Linux) を端末エミュレータ wsltty を使用して実行している時の対処例を以下に示しておく。
 
 ### wsltty + WSL(Windows Subsytem on Linux) での対処例
 
