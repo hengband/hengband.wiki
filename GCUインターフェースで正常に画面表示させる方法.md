@@ -21,8 +21,8 @@
 
 とはいえ、この2つの対処を行う方法は端末エミュレータや環境によって変わってくるので一筋縄ではいかない。ここでは参考までに、いくつかの環境における対処例を示しておく。
 
-* [wsltty + WSL(Windows Subsytem on Linux) での対処例](#wslttyWSLWindows-Subsytem-on-Linuxでの対処例)
-* [macos + ターミナル.app での対処例](#macosターミナル.appでの対処例)
+* [wsltty + WSL(Windows Subsytem on Linux) での対処例](#wsltty--wslwindows-subsytem-on-linux-での使用例)
+* [macos + ターミナル.app での対処例](#macosターミナルappでの対処例)
 
 WSL(Windows Subsystem on Linux) を端末エミュレータ wsltty を使用して実行している時の対処例を以下に示しておく。
 
