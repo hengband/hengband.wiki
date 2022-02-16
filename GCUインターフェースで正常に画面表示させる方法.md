@@ -40,3 +40,17 @@ Charwidth=ambig-wide
 以上の作業を行うことで、GCUインターフェースでも正常に画面が表示されるようになる。
 
 ![image](https://user-images.githubusercontent.com/1501750/154282650-4db142f8-b248-4b99-ae39-5c2a1a3d44f1.png)
+
+### macos + ターミナル.app での対処例
+
+* 環境設定を開く
+
+* プロファイル から 詳細 を選ぶ
+
+* 言語環境　テキストエンコーディング を Unicode (UTF-8) に設定
+
+* 一番下の ” Unicode 東アジアＡ （曖昧） の文字幅を Ｗ （広） にする ” にチェックを入れる
+
+以上の作業を行うことで、GCUインターフェースでも正常に画面が表示されるようになる。
+
+<img width="779" alt="mac_terminal" src="https://user-images.githubusercontent.com/17109188/154289424-ad8864e8-d073-4dee-94e4-fb2ab298bb8b.png">
