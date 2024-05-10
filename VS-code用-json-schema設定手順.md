@@ -22,10 +22,12 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 > 
 > {
 >   "json.schemas": [
+> 
 >     {
 >       "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
 >       "url": "/schema/MonraceDefinitions.schema.json"
 >     },
+> 
 >     {
 >       "fileMatch": ["/lib/edit/file1.jsonc"],
 >       "url": "/schema/file1.schema.json"
