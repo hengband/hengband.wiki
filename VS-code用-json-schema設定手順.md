@@ -1,0 +1,41 @@
+##  VS Codeのダウンロード
+
+以下から
+https://code.visualstudio.com/download
+
+
+## 作業フォルダを開く
+
+File → Open Folderからgit cloneしたフォルダを選択
+jsoncファイルはlib/edit/以下
+schemaファイルはschema/以下にある
+
+## 設定ファイルを開く
+
+File →　Preferences →　Settingsを開き、WorkspaceタブのExtentionsからJSONを選択
+Edit in settings.jsonをクリックして設定ファイルの編集を開始する。
+
+## settings.json記述例
+> 
+> {
+>   "json.schemas": [
+>     {
+>       "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
+>       "url": "/schema/MonraceDefinitions.schema.json"
+>     },
+>     {
+>       "fileMatch": ["/lib/edit/file1.jsonc"],
+>       "url": "/schema/file1.schema.json"
+>     }
+>   ]
+> }
+> 
+
+## バリデーションが有効か確認する
+
+正しくschemaが読み込まれていればプロパティにマウスを合わせると説明が表示される。
+![image](https://github.com/hengband/hengband/assets/5705898/0d7f15dc-1615-41bd-8628-b19da0925161)
+
+設定ファイルを更新した直後は反映されず、VS Codeの再起動が必要かもしれない。
+
+
