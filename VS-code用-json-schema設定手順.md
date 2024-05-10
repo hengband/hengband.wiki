@@ -7,12 +7,15 @@ https://code.visualstudio.com/download
 ## 作業フォルダを開く
 
 File → Open Folderからgit cloneしたフォルダを選択
+
 jsoncファイルはlib/edit/以下
+
 schemaファイルはschema/以下にある
 
 ## 設定ファイルを開く
 
 File →　Preferences →　Settingsを開き、WorkspaceタブのExtentionsからJSONを選択
+
 Edit in settings.jsonをクリックして設定ファイルの編集を開始する。
 
 ## settings.json記述例
