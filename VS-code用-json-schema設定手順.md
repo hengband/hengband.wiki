@@ -39,7 +39,8 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 ## バリデーションが有効か確認する
 
 正しくschemaが読み込まれていればプロパティにマウスを合わせると説明が表示される。
-![image](https://github.com/hengband/hengband/assets/5705898/0d7f15dc-1615-41bd-8628-b19da0925161)
+
+![image](https://github.com/hengband/hengband/assets/5705898/3f6e7ee2-ee9a-4cb1-ba75-5339e2cd34ef)
 
 設定ファイルを更新した直後は反映されず、VS Codeの再起動が必要かもしれない。
 
