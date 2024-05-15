@@ -14,7 +14,7 @@ schemaファイルはschema/以下にある
 
 ## 設定ファイルを開く
 
-File →　Preferences →　Settingsを開き、WorkspaceタブのExtentionsからJSONを選択
+File →　Preferences →　Settingsを開き、WorkspaceタブのExtentionsからJSONを選択(又はworkspaceタブを選択し"json"で検索)
 
 Edit in settings.jsonをクリックして設定ファイルの編集を開始する。
 
