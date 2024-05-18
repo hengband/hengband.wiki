@@ -17,12 +17,13 @@ D:\Game\Hengband\lib\xtra\sound\sound.cfg
 
 ### サブモジュール導入
 
-「lib\xtra\」はサブモジュール形式でリポジトリに入っている  
+「lib\xtra\」「Hengband\Hengband\libcurl」はサブモジュール形式でリポジトリに入っている  
 既にcloneされているリポジトリにサブモジュールを追加する場合、以下のように操作する  
 必要に応じてlib\xtra\ をどこかリポジトリの外にバックアップしておく  
 
-```
+```sh
 $ rm -rf lib/xtra
+$ rm -rf Hengband/Hengband/libcurl
 $ git submodule update --init
 ```
 
