@@ -9,9 +9,10 @@
 ```
 $ git clone --recursive https://github.com/hengband/hengband.git .
 ```
-少なくとも以下の2ファイルが存在すれば成功  
-D:\Game\Hengband\readme.md  
-D:\Game\Hengband\lib\xtra\sound\sound.cfg  
+少なくとも以下の3ファイルが存在すれば成功  
+* D:\Game\Hengband\readme.md
+* D:\Game\Hengband\lib\xtra\sound\sound.cfg
+* D:\Game\Hengband\src\Hengband\Hengband\libcurl\include\curl\curl.h
 
 ソースコードはsrc\ 、モンスター定義等はlib\edit\ にある  
 
