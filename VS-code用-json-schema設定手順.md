@@ -28,8 +28,12 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >                 "url": "/schema/MonraceDefinitions.schema.json"
 >             },
 >             {
->                 "fileMatch": ["/lib/edit/file1.jsonc"],
->                 "url": "/schema/file1.schema.json"
+>                 "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
+>                 "url": "/schema/ArtifactDefinitions.schema.json"
+>             },
+>             {
+>                 "fileMatch": ["/lib/edit/BaseItemDefinitions.jsonc"],
+>                 "url": "/schema/BaseItemDefinitions.schema.json"
 >             }
 >         ]
 >     }
