@@ -32,8 +32,8 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >                 "url": "/schema/ArtifactDefinitions.schema.json"
 >             },
 >             {
->                 "fileMatch": ["/lib/edit/BaseItemDefinitions.jsonc"],
->                 "url": "/schema/BaseItemDefinitions.schema.json"
+>                 "fileMatch": ["/lib/edit/BaseitemDefinitions.jsonc"],
+>                 "url": "/schema/BaseitemDefinitions.schema.json"
 >             }
 >         ]
 >     }
