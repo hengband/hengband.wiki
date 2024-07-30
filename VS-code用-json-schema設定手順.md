@@ -25,15 +25,23 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >        "json.schemas": [
 >             {
 >                 "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
->                 "url": "/schema/MonraceDefinitions.schema.json"
+>                 "url": "/Hengband/schema/MonraceDefinitions.schema.json"
 >             },
 >             {
 >                 "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
->                 "url": "/schema/ArtifactDefinitions.schema.json"
+>                 "url": "/Hengband/schema/ArtifactDefinitions.schema.json"
 >             },
 >             {
 >                 "fileMatch": ["/lib/edit/BaseitemDefinitions.jsonc"],
->                 "url": "/schema/BaseitemDefinitions.schema.json"
+>                 "url": "/Hengband/schema/BaseitemDefinitions.schema.json"
+>             },
+>             {
+>                 "fileMatch": ["/lib/edit/ClassMagicDefinitions.jsonc"],
+>                 "url": "/Hengband/schema/ClassMagicDefinitions.schema.json"
+>             },
+>             {
+>                 "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
+>                 "url": "/Hengband/schema/SpellDefinitions.schema.json"
 >             }
 >         ]
 >     }
