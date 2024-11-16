@@ -43,7 +43,10 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >                 "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
 >                 "url": "/schema/SpellDefinitions.schema.json"
 >             }
->         ]
+>         ],
+>         "[jsonc]": {
+>             "editor.defaultFormatter": "vscode.json-language-features"
+>         }
 >     }
 >
 > 
