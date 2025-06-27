@@ -13,6 +13,7 @@
  * [[BGM機能]]
 
 ## TIPS
+ * [[Ubuntu Linux でソースコードからビルドして実行する]]
  * [[GCUインターフェースで正常に画面表示させる方法]]
  * [[Linux環境でのコンパイルでccacheを使用する方法]]
  * [[VS code用 json schema設定手順]]
