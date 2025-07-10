@@ -122,11 +122,11 @@ Xftサポートを有効にしてビルドすることで、TrueTypeフォント
 
 以下はTrueTypeフォント(Takaoゴシック)を使用した例。ジャギーがなく滑らかに表示される。また、フォントサイズを細かく指定できる。
 
-<img width="1290" height="800" alt="image" src="https://github.com/user-attachments/assets/0d744e67-c2d6-4221-b5a4-b7a5c50ffacd" />
+<img width="967" height="600" alt="image" src="https://github.com/user-attachments/assets/0d744e67-c2d6-4221-b5a4-b7a5c50ffacd" />
 
 明朝体が好みならTakao明朝も使用できる。
 
-<img width="1290" height="800" alt="image" src="https://github.com/user-attachments/assets/12bb5293-9771-407d-b71a-bb246ab9d1d0" />
+<img width="967" height="600" alt="image" src="https://github.com/user-attachments/assets/12bb5293-9771-407d-b71a-bb246ab9d1d0" />
 
 
 ### TrueTypeフォントに対応する手順
