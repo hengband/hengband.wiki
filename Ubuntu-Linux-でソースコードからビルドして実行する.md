@@ -5,12 +5,14 @@ Ubuntu Linuxにおいて変愚蛮怒をソースコードからビルドして�
 
 それ以外のLinuxディストリビューションやmacOSを含むUNIX系OSの場合でも、[ビルドに必要なパッケージのインストール](#STEP1.ビルドに必要なパッケージのインストール)で示したものと同等のパッケージをインストールすればビルド可能と思われる。
 
+# 手順
+
 ## STEP 1. ビルドに必要なパッケージのインストール
 
 APTコマンドを使用してビルドに必要なパッケージをインストールする。
 
 ```sh
-sudo apt install build-essential git automake autoconf nkf libx11-dev libncurses-dev libcurl4-openssl-dev libxft-dev 
+sudo apt install build-essential git automake autoconf nkf xfonts-base libx11-dev libncurses-dev libcurl4-openssl-dev
 ```
 
 ## STEP 2. リポジトリのクローン（ソースコードのダウンロード）
@@ -46,17 +48,9 @@ git pull
 
 2. configureを実行する
 
-   a. X11版で通常のビットマップフォントを使用する場合
-
-      ```sh
-      ./configure
-      ```
-
-   b. X11版でTrueTypeフォントサポートを有効にする場合
-
-      ```sh
-      ./configure --enable-xft
-      ```
+   ```sh
+   ./configure
+   ```
 
 3. makeを実行する
 
@@ -77,7 +71,7 @@ git pull
 
 ## STEP 4. ゲームを起動する
 
-ここではX11版を起動することを想定する。ncurses版については割愛する。
+ここではX11版を起動することを想定する。GCU(ncurses)版については割愛する。
 リポジトリをクローンしたトップディレクトリで`hengband`を実行するとゲームが起動する。
 
 ```
@@ -108,14 +102,62 @@ git pull
 
 `n`は0～7を指定し、0はメインウィンドウ、1-7はそれぞれのサブウィンドウを示す。
 
-以下はメインウィンドウを横120桁・縦40列で画面左上(10,10)の位置に表示、サブウィンドウはデフォルトの大きさで位置未指定、すべてのウィンドウ共通で24ドットフォントを指定して起動する例。
+以下はメインウィンドウを横120桁・縦40行で画面左上(10,10)の位置に表示、サブウィンドウはデフォルトの大きさで位置未指定、すべてのウィンドウ共通で24ドットフォントを指定して起動する例。
 
 ```
 ANGBAND_X11_FONT="12x24,-*-*-medium-r-normal--24-*" ANGBAND_X11_AT_X_0="0" ANGBAND_X11_AT_Y_0="0" ANGBAND_X11_COLS_0="120" ANGBAND_X11_ROWS_0="40" ./hengband 
 ```
 
-TrueTypeフォントサポートを有効にしている場合はTrueTypeフォントの名称を指定できる。以下は[白源](https://github.com/yuru7/HackGen)フォントを24ポイントの大きさで指定する例。
+# その他
 
+## TrueTypeフォント対応
+
+Xftサポートを有効にしてビルドすることで、TrueTypeフォントを使用することができる。ビットマップフォントと違い表示が滑らかで、フォントサイズも固定ではなく自由に指定することができる。なお、Xftサポートを有効にするとTrueTypeフォントのみ使用でき、ビットマップフォントを使用することはできない。
+
+### ビットマップフォントとTrueTypeフォントの差
+
+以下は24ドットビットマップフォントを使用した例。xfonts-base でインストールされるものは明朝体しかなく、フォントサイズも24ドットしかなく（16ドットのビットマップフォントもインストールされるがこちらはゴシック体）微調整はできない。また、ジャギーが目立つ。
+
+<img width="970" height="610" alt="image" src="https://github.com/user-attachments/assets/40343ae0-c114-495f-a698-309599ef1339" />
+
+以下はTrueTypeフォント(Takaoゴシック)を使用した例。ジャギーがなく滑らかに表示される。また、フォントサイズを細かく指定できる。
+
+<img width="1290" height="800" alt="image" src="https://github.com/user-attachments/assets/0d744e67-c2d6-4221-b5a4-b7a5c50ffacd" />
+
+明朝体が好みならTakao明朝も使用できる。
+
+<img width="1290" height="800" alt="image" src="https://github.com/user-attachments/assets/12bb5293-9771-407d-b71a-bb246ab9d1d0" />
+
+
+### TrueTypeフォントに対応する手順
+
+1度 [手順](#手順) に従ってビルドをした状態であることを想定する。
+
+1. APTコマンドを使用してXftライブラリとTrueTypeフォント（ここではTakaoフォントを使用）をインストールする。
+
+   ```sh
+   sudo apt install libxft-dev fonts-takao
+   ```
+
+2. [Step 3. ビルドする](#Step3.ビルドする) に従って再度ビルドを行う。但し、この途中の configure を実行する手順で以下のようにXftサポートを有効にするオプションを指定する。
+
+   ```sh
+   ./configure --enable-xft
+   ```
+
+3. ビルドが完了したら、環境変数 `ANGBAND_X11_FONT` にTrueTypeフォントを指定して起動する。以下はTakaoフォントの「Takaoゴシック」を24ポイントの大きさで指定してメインウィンドウのみで起動する例。ビットマップフォントとは違い、フォントの大きさは数値を変えれば自由に指定できる。
+
+   ```
+   ANGBAND_X11_FONT="TakaoGothic-24" ./hengband -- -n1
+   ```
+
+## 最新版へのアップデート
+
+最新版がリリースされた場合、以前にリポジトリをクローンしたディレクトリで以下のコマンドを実行すると最新版のソースコードに更新できる。
+
+```sh
+cd $HOME/hengband    # リポジトリをクローンしたディレクトリへ移動
+git pull
 ```
-ANGBAND_X11_FONT="HackGen-24" ./hengband 
-```
+
+この後、再度[Step 3. ビルドする](#Step3.ビルドする)を行うことで、最新版をビルドすることができる。
