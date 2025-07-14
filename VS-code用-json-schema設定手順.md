@@ -5,6 +5,7 @@ https://code.visualstudio.com/download
 
 ## Prettier拡張のインストール
 https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+
 またはCtrl+Shift+XからPrettierで検索→インストール
 
 ## 作業フォルダを開く
