@@ -23,42 +23,47 @@ File →　Preferences →　Settingsを開き、WorkspaceタブのExtentionsか
 Edit in settings.jsonをクリックして設定ファイルの編集を開始する。
 
 ## settings.json記述例
-> 
->
->     {
->        "json.schemas": [
->             {
->                 "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
->                 "url": "/schema/ArtifactDefinitions.schema.json"
->             },
->             {
->                 "fileMatch": ["/lib/edit/BaseitemDefinitions.jsonc"],
->                 "url": "/schema/BaseitemDefinitions.schema.json"
->             },
->             {
->                 "fileMatch": ["/lib/edit/ClassMagicDefinitions.jsonc"],
->                 "url": "/schema/ClassMagicDefinitions.schema.json"
->             },
->             {
->                 "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
->                 "url": "/schema/MonraceDefinitions.schema.json"
->             },
->             {
->                 "fileMatch": ["/lib/edit/MonsterMessages.jsonc"],
->                 "url": "/schema/MonsterMessages.schema.json"
->             },
->             {
->                 "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
->                 "url": "/schema/SpellDefinitions.schema.json"
->             }
->         ],
->         "[jsonc]": {
->             "editor.defaultFormatter": "esbenp.prettier-vscode"
->         }
->     }
->
-> 
 
+```json
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
+      "url": "/schema/ArtifactDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/BaseitemDefinitions.jsonc"],
+      "url": "/schema/BaseitemDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/ClassMagicDefinitions.jsonc"],
+      "url": "/schema/ClassMagicDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
+      "url": "/schema/MonraceDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/MonsterMessages.jsonc"],
+      "url": "/schema/MonsterMessages.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
+      "url": "/schema/SpellDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["*.jsonc"],
+      "schema": {
+        "allowTrailingCommas": true
+      }
+    }
+  ],
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
+```
+ 
 ## バリデーションが有効か確認する
 
 正しくschemaが読み込まれていればプロパティにマウスを合わせると説明が表示される。
