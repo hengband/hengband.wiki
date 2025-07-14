@@ -3,6 +3,9 @@
 以下から
 https://code.visualstudio.com/download
 
+## Prettier拡張のインストール
+https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+またはCtrl+Shift+XからPrettierで検索→インストール
 
 ## 作業フォルダを開く
 
@@ -24,10 +27,6 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >     {
 >        "json.schemas": [
 >             {
->                 "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
->                 "url": "/schema/MonraceDefinitions.schema.json"
->             },
->             {
 >                 "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
 >                 "url": "/schema/ArtifactDefinitions.schema.json"
 >             },
@@ -40,12 +39,20 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 >                 "url": "/schema/ClassMagicDefinitions.schema.json"
 >             },
 >             {
+>                 "fileMatch": ["/lib/edit/MonraceDefinitions.jsonc"],
+>                 "url": "/schema/MonraceDefinitions.schema.json"
+>             },
+>             {
+>                 "fileMatch": ["/lib/edit/MonsterMessages.jsonc"],
+>                 "url": "/schema/MonsterMessages.schema.json"
+>             },
+>             {
 >                 "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
 >                 "url": "/schema/SpellDefinitions.schema.json"
 >             }
 >         ],
 >         "[jsonc]": {
->             "editor.defaultFormatter": "vscode.json-language-features"
+>             "editor.defaultFormatter": "esbenp.prettier-vscode"
 >         }
 >     }
 >
