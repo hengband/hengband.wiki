@@ -12,7 +12,7 @@ Ubuntu Linuxにおいて変愚蛮怒をソースコードからビルドして�
 APTコマンドを使用してビルドに必要なパッケージをインストールする。
 
 ```sh
-sudo apt install build-essential git automake autoconf nkf xfonts-base libx11-dev libncurses-dev libcurl4-openssl-dev
+sudo apt install build-essential git automake autoconf pkg-config nkf xfonts-base libx11-dev libncurses-dev libcurl4-openssl-dev
 ```
 
 ## STEP 2. リポジトリのクローン（ソースコードのダウンロード）
