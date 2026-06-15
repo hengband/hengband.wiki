@@ -27,6 +27,7 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
 ```json
 {
   "json.schemas": [
+
     {
       "fileMatch": ["/lib/edit/ArtifactDefinitions.jsonc"],
       "url": "/schema/ArtifactDefinitions.schema.json"
@@ -50,6 +51,10 @@ Edit in settings.jsonをクリックして設定ファイルの編集を開始�
     {
       "fileMatch": ["/lib/edit/SpellDefinitions.jsonc"],
       "url": "/schema/SpellDefinitions.schema.json"
+    },
+    {
+      "fileMatch": ["/lib/edit/TerrainDefinitions.jsonc"],
+      "url": "/schema/TerrainDefinitions.schema.json"
     },
     {
       "fileMatch": ["*.jsonc"],
