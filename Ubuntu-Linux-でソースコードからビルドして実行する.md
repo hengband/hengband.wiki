@@ -86,7 +86,7 @@ git submodule update --init --recursive
    | オプション           | 説明                                                                                  |
    | :------------------- | :------------------------------------------------------------------------------------ |
    | `--disable-japanese` | 英語版をビルドする                                                                    |
-   | `--enable-xft`       | TrueType フォントを使えるようにする（[後述](#truetype-フォント対応)）                 |
+   | `--disable-xft`      | TrueType フォントを使わない（[後述](#truetype-フォント対応)）                         |
    | `--disable-net`      | ネットワーク機能を無効にする（`libcurl4-openssl-dev` が不要になる）                   |
    | `--enable-lto`       | リンク時の最適化を行い、ゲームの動作を速くする（[後述](#lto-を有効にしてビルドする)） |
 
@@ -183,6 +183,10 @@ git submodule update --init --recursive
 ANGBAND_X11_FONT="12x24,-*-*-medium-r-normal--24-*" ANGBAND_X11_AT_X_0=0 ANGBAND_X11_AT_Y_0=0 ANGBAND_X11_COLS_0=120 ANGBAND_X11_ROWS_0=40 ./hengband
 ```
 
+> [!NOTE]
+> [TrueType フォントに対応](#truetype-フォント対応) してビルドした場合は、既定で TrueType フォントを使うので、
+> ここでのビットマップフォントの名前を使うには起動時に `-- -fb` を付ける（例: `./hengband -- -fb`）。
+
 ### まとめて指定する
 
 `ANGBAND_X11_WINDOW_n` を使うと、大きさ・位置・内側余白を 1 つの環境変数にカンマ区切りでまとめて指定できる。
@@ -213,19 +217,31 @@ export ANGBAND_X11_WINDOW_2="60,20,1500,520" # サブウィンドウ 2
 
 ## TrueType フォント対応
 
-`configure` に `--enable-xft` を付けてビルドすると、TrueType フォントを使えるようになる。
+Xft ライブラリ（`libxft-dev`）をインストールしてからビルドすると、TrueType フォントを使えるようになる。
+`configure` が Xft を見つけると自動で有効にするので、オプションの指定は要らない。
 ビットマップフォントと違って表示が滑らかで、フォントの大きさも自由に指定できる。
 
-`--enable-xft` を付けてビルドした場合、既定では TrueType フォントを使う。
+TrueType フォントに対応してビルドした場合、既定では TrueType フォントを使う。
 起動時に `-- -fb` を付けるとビットマップフォント、`-- -ft` を付けると TrueType フォントを使う。
 
 ```sh
 ./hengband -- -fb    # ビットマップフォントで起動する
 ```
 
+`configure` のオプションで、TrueType フォントへの対応を次のように変えられる。
+
+| オプション      | 説明                                                                         |
+| :-------------- | :--------------------------------------------------------------------------- |
+| 指定なし        | Xft が見つかれば対応する。見つからなければ、その旨を表示して対応せずにビルドする |
+| `--enable-xft`  | 必ず対応する。Xft が見つからなければ `configure` がエラーで止まる                |
+| `--disable-xft` | Xft があっても対応しない（ビットマップフォントだけになる）                      |
+
 > [!NOTE]
-> 3.0.2.2-Beta 以前は、`--enable-xft` を付けてビルドすると TrueType フォントしか使えなかった。
-> 3.0.2.3-Beta 以降は、上記のオプションで起動時に切り替えられる。
+> 3.0.2.7-Beta 以前は、`--enable-xft` を付けたときだけ TrueType フォントに対応していた。
+> Xft の自動検出は 3.0.2.7-Beta より後のバージョンで使える。現時点では develop ブランチのソースコードでのみ使える。
+>
+> また、3.0.2.2-Beta 以前は、`--enable-xft` を付けてビルドすると TrueType フォントしか使えなかった。
+> 3.0.2.3-Beta 以降は、上記の `-- -fb` / `-- -ft` で起動時に切り替えられる。
 
 ### ビットマップフォントと TrueType フォントの違い
 
@@ -251,13 +267,15 @@ export ANGBAND_X11_WINDOW_2="60,20,1500,520" # サブウィンドウ 2
    sudo apt install libxft-dev fonts-takao
    ```
 
-2. `--enable-xft` を付けて `configure` を実行し、再度ビルドする。
+2. `configure` を実行し直し、再度ビルドする。Xft は `configure` のときに探すので、実行し直さないと有効にならない。
 
    ```sh
-   ./configure --enable-xft
+   ./configure
    make -j$(nproc)
    make install
    ```
+
+   3.0.2.7-Beta 以前のソースコードでは、`./configure --enable-xft` とする。
 
 3. 起動する。フォントを指定しなければ、既定の等幅フォント（fontconfig の `monospace`）が 24 ポイントで使われる。
    フォントを指定する場合は、環境変数 `ANGBAND_X11_FONT` に `フォント名-大きさ` の形式で指定する。
@@ -280,7 +298,7 @@ make -j$(nproc)
 make install
 ```
 
-`--enable-xft` などの他のオプションと組み合わせてもよい。
+`--disable-japanese` などの他のオプションと組み合わせてもよい。
 
 > [!NOTE]
 > `--enable-lto` は 3.0.2.4-Beta より後のバージョンで使える。現時点では develop ブランチのソースコードでのみ使える。
